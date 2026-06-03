@@ -1,0 +1,178 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import { Star, MessageSquare, ShieldCheck, Zap, ArrowRight, Sparkles } from "lucide-react";
+
+export function Web3HeroAnimated() {
+  // Symmetric pillar heights (percent). Tall at edges, low at center.
+  const pillars = [92, 84, 78, 70, 62, 54, 46, 34, 18, 34, 46, 54, 62, 70, 78, 84, 92];
+
+  // State to trigger animations once the component is mounted.
+  // This ensures animations play on load.
+  const [isMounted, setIsMounted] = useState(false);
+
+  useEffect(() => {
+    // Set isMounted to true after a short delay to allow the component to render first.
+    // This is a common trick to ensure CSS transitions apply on the initial render.
+    const timer = setTimeout(() => setIsMounted(true), 100);
+    // Cleanup the timer if the component unmounts.
+    return () => clearTimeout(timer);
+  }, []);
+
+  return (
+    <>
+      {/* We inject a <style> tag directly into the component to define our custom
+        CSS keyframe animations. This keeps the component fully self-contained.
+      */}
+      <style dangerouslySetInnerHTML={{ __html: `
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes subtlePulse {
+          0%, 100% {
+            opacity: 0.8;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.03);
+          }
+        }
+        
+        /* We use a class to apply the animation */
+        .animate-fadeInUp {
+          /* Use 'forwards' to maintain the end state of the animation */
+          animation: fadeInUp 0.8s ease-out forwards;
+        }
+      `}} />
+
+      <section className="relative isolate min-h-[92vh] flex flex-col justify-between overflow-hidden bg-black text-white p-6 md:p-8">
+        {/* ================== BACKGROUND ================== */}
+        {/* Luminous elliptical gradients to emulate the red→violet band and right cool rim */}
+        <div
+          aria-hidden
+          className="absolute inset-0 -z-30"
+          style={{
+            backgroundImage: [
+              // Main central dome/band (slightly below center)
+              "radial-gradient(80% 55% at 50% 52%, rgba(252,166,154,0.3) 0%, rgba(214,76,82,0.3) 27%, rgba(61,36,47,0.2) 47%, rgba(39,38,67,0.25) 60%, rgba(8,8,12,0.92) 78%, rgba(0,0,0,1) 88%)",
+              // Warm sweep from top-left
+              "radial-gradient(85% 60% at 14% 0%, rgba(255,193,171,0.45) 0%, rgba(233,109,99,0.38) 30%, rgba(48,24,28,0.0) 64%)",
+              // Cool rim on top-right
+              "radial-gradient(70% 50% at 86% 22%, rgba(88,112,255,0.25) 0%, rgba(16,18,28,0.0) 55%)",
+              // Soft top vignette
+              "linear-gradient(to bottom, rgba(0,0,0,0.45), rgba(0,0,0,0) 40%)",
+            ].join(","),
+            backgroundColor: "#000",
+          }}
+        />
+
+        {/* Vignette corners for extra contrast */}
+        <div aria-hidden className="absolute inset-0 -z-20 bg-[radial-gradient(140%_120%_at_50%_0%,transparent_60%,rgba(0,0,0,0.85))]" />
+
+        {/* Grid overlay: vertical columns + subtle curved horizontal arcs */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 mix-blend-screen opacity-25"
+          style={{
+            backgroundImage: [
+              // Vertical grid lines (major & minor)
+              "repeating-linear-gradient(90deg, rgba(255,255,255,0.09) 0 1px, transparent 1px 96px)",
+              "repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 24px)",
+              // Curved horizontal arcs via repeating elliptical radial gradient
+              "repeating-radial-gradient(80% 55% at 50% 52%, rgba(255,255,255,0.08) 0 1px, transparent 1px 120px)"
+            ].join(","),
+            backgroundBlendMode: "screen",
+          }}
+        />
+
+        {/* ================== INLINE HEADER (OMITTED REDUNDANCY - LEVERAGING MAIN STICKY NAV) ================== */}
+
+        {/* ================== COPY ================== */}
+        <div className="relative z-10 mx-auto grid w-full max-w-5xl place-items-center px-4 py-16 md:py-24 lg:py-28 my-auto">
+          {/* We set opacity to 0 and apply the animation class to trigger the fade-in effect */}
+          <div className={`mx-auto text-center ${isMounted ? 'animate-fadeInUp' : 'opacity-0'}`}>
+            <span className="inline-flex items-center gap-2 rounded-full bg-white/5 px-3 py-1 text-[11px] uppercase tracking-widest text-[#fca69a] font-bold ring-1 ring-white/10 backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#fca69a] animate-pulse" /> Global Scale &amp; Lead
+            </span>
+            {/* Stagger animations with inline animation-delay */}
+            <h1 style={{ animationDelay: '200ms' }} className={`mt-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] ${isMounted ? 'animate-fadeInUp' : 'opacity-0'}`}>
+              Building Teams That <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#ffe2dc] via-[#fca69a] to-[#d64c52]">
+                Scale and Lead
+              </span>
+            </h1>
+            
+            <p style={{ animationDelay: '300ms' }} className={`mx-auto mt-6 max-w-2xl text-balance text-white/70 text-sm sm:text-base md:text-lg lg:text-xl font-medium leading-relaxed ${isMounted ? 'animate-fadeInUp' : 'opacity-0'}`}>
+              Connecting you with world-class product, cloud-native infrastructure, and front-end engineering squads across India &amp; global tech hubs.
+            </p>
+
+            <div style={{ animationDelay: '400ms' }} className={`mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row ${isMounted ? 'animate-fadeInUp' : 'opacity-0'}`}>
+              <a href="#contact" className="inline-flex items-center justify-center rounded-full bg-white px-8 py-3.5 text-xs sm:text-sm font-bold text-black shadow-lg hover:shadow-white/10 transition duration-300 hover:scale-[1.02] active:scale-[0.98]">
+                Get Started
+                <ArrowRight className="size-4 ml-1.5" />
+              </a>
+              <a href="#pricing" className="inline-flex items-center justify-center rounded-full border border-white/20 px-8 py-3.5 text-xs sm:text-sm font-bold text-white/95 backdrop-blur hover:border-white/40 transition duration-300">
+                Explore Fixed-Bid Packages
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* ================== GLOBAL BRAND SQUIDS ================== */}
+        <div className="relative z-10 mx-auto mt-auto w-full max-w-5xl px-4 pb-12 pt-6">
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:gap-x-12 opacity-60">
+            {[
+              { name: "Nvidia", icon: Zap },
+              { name: "Supabase", icon: ShieldCheck },
+              { name: "OpenAI", icon: Sparkles },
+              { name: "Vercel", icon: Star },
+              { name: "Zomato", icon: MessageSquare }
+            ].map((brand) => (
+              <div key={brand.name} className="flex items-center gap-1.5 text-[10px] sm:text-xs font-bold tracking-widest uppercase text-white/60 hover:text-white transition duration-300">
+                <brand.icon className="size-3.5 text-[#fca69a]" />
+                <span>{brand.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* ================== FOREGROUND ================== */}
+        {/* Center-bottom rectangular glow with pulse animation */}
+        <div
+          className="pointer-events-none absolute bottom-[100px] left-1/2 z-0 h-44 w-36 -translate-x-1/2 rounded-full bg-gradient-to-b from-white/20 via-rose-500/10 to-transparent blur-2xl"
+          style={{ animation: 'subtlePulse 6s ease-in-out infinite' }}
+        />
+
+        {/* Stepped pillars silhouette */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[40vh]">
+          {/* dark fade */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
+          {/* bars */}
+          <div className="absolute inset-x-0 bottom-0 flex h-full items-end gap-[1px] px-[1px]">
+            {pillars.map((h, i) => (
+              <div
+                key={i}
+                className="flex-1 bg-black transition-height duration-1000 ease-in-out"
+                style={{
+                  // Animate height from 0% to its target value when isMounted is true.
+                  height: isMounted ? `${h}%` : '0%',
+                  // Stagger the animation delay to create a wave effect from the center out.
+                  transitionDelay: `${Math.abs(i - Math.floor(pillars.length / 2)) * 40}ms`
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

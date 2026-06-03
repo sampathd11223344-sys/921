@@ -1,0 +1,6 @@
+{
+  "name": "Hero Landing Showcase",
+  "description": "A polished SaaS landing page showcase with an interactive navigation header, hero section, logos section, and smooth infinite slider animations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
